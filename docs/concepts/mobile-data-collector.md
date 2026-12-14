@@ -19,6 +19,8 @@ verified:
   at: "2026-12-13T00:00:00-08:00"
 ---
 
+# Neptune R900 Mobile Data Collector
+
 A rugged, portable device mounted in a vehicle that performs **Automatic Meter
 Reading (AMR)** by collecting readings from Neptune R900 endpoints (such as the
 [MACH 10 R900i](mach-10-r900i.md)) as the vehicle drives a route. It is part of

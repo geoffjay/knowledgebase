@@ -18,6 +18,8 @@ verified:
   at: "2026-12-13T00:00:00-08:00"
 ---
 
+# Neptune MACH 10 R900i
+
 An all-in-one water metering device from Neptune Technology Group that pairs the
 **MACH 10 ultrasonic meter** with an **integrated R900 System endpoint** in a
 single package — no separate endpoint programming or wiring. It measures

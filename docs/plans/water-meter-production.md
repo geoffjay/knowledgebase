@@ -25,21 +25,21 @@ This plan turns the [meter-reader prototype](#prototype-context) into a producti
 system. It has three components: a sensor agent, a backend service, and a
 TimescaleDB database. The plan is the build order for the application.
 
-# Goals
+## Goals
 
 - Read a Neptune MACH 10 R900i meter with an RTL-SDR dongle on a Raspberry Pi.
 - Send each reading to a backend REST API with bearer authentication.
 - Store readings in TimescaleDB on a separate host.
 - Show consumption charts and meter status in a web UI.
 
-# Non-goals
+## Non-goals
 
 - Multi-tenant support or user accounts. One household, one meter.
 - Neptune hardware. Reception stays passive RF with rtlamr.
 - A mobile app or mobile-specific UI. The dashboard is reactive and works at
   small screen sizes, but no phone-specific surfaces are built.
 
-# Decisions
+## Decisions
 
 | # | Decision | Why |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ TimescaleDB database. The plan is the build order for the application.
 | D7 | Migrations run at backend startup | The backend applies `migrations/*.sql` in order and tracks them in a `schema_migrations` table. No separate migrate step in the deploy path. |
 | D8 | Topcoat `tailwind` feature from day one | The `ui` components depend on it. `topcoat ui init` writes `styles.css` with the theme; Tailwind responsive prefixes (`sm:`, `lg:`) give the dashboard small-screen layouts with no extra framework. |
 
-# Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -80,7 +80,7 @@ The agent owns the radio chain on the Pi. It spawns `rtl_tcp` and `rtlamr`,
 restarts them if they exit, and parses their NDJSON output. The API writes to
 the database and renders the UI. The browser only talks to page routes.
 
-# Repository layout
+## Repository layout
 
 New repo at `~/Projects/water-meter`, distinct from the prototype.
 
@@ -118,9 +118,9 @@ The sensor knowledge for this project lives in the `knowledgebase` repo, not
 inside `water-meter`. The plan and the R900/rtlamr concepts are already there;
 see the [prototype context](#prototype-context) section.
 
-# Database
+## Database
 
-## Schema
+### Schema
 
 `migrations/001_meters.sql`:
 
@@ -152,7 +152,7 @@ SELECT create_hypertable('readings', 'time',
 The meter broadcasts about every 14 s, so the table grows roughly 6,000 rows per
 day. Daily chunks keep queries fast without extra machinery.
 
-## Usage rollups
+### Usage rollups
 
 The register value is cumulative. Usage per interval is the delta between
 consecutive readings. `queries.rs` computes this with one CTE:
@@ -174,7 +174,7 @@ GROUP BY bucket ORDER BY bucket;
 The same shape serves hourly rate (line chart) and daily totals (bar chart).
 If the UI ever slows down, add a continuous aggregate — not in v1.
 
-# API (`crates/api`)
+## API (`crates/api`)
 
 Topcoat 0.12 with features `ui`, `tailwind`, and the runtime for chart
 tooltips. Toasty 0.12 (`postgresql` feature) is the ORM for meters and
@@ -190,7 +190,7 @@ topcoat ui add --all --registry topcoat-graph
 That file is both the theme and the Tailwind input, so responsive utilities
 work everywhere the components render.
 
-## Routes
+### Routes
 
 | Method | Path | Auth | Returns |
 | --- | --- | --- | --- |
@@ -200,7 +200,7 @@ work everywhere the components render.
 | GET | `/` | none (LAN) | dashboard page |
 
 
-## Ingest contract
+### Ingest contract
 
 `crates/common` defines the payload. One type, shared by both binaries:
 
@@ -222,7 +222,7 @@ retry queue drains. The server writes `time` as `captured_at` when present and
 `now()` otherwise. Unknown `miu_id` values get `404` with a JSON error, so a
 misconfigured filter fails loudly instead of writing rows silently.
 
-## Authentication
+### Authentication
 
 A `#[layer]` in `src/api.rs` wraps `/api`. It reads the `Authorization` header,
 requires the `Bearer` scheme, and compares the token against
@@ -231,9 +231,9 @@ returns `401` and never reaches the handler. The token is hard-coded per
 environment: dev and prod use different values, each in an env file that is
 never committed.
 
-# Sensor agent (`crates/agent`)
+## Sensor agent (`crates/agent`)
 
-## Process supervision
+### Process supervision
 
 On startup the agent spawns `rtl_tcp` and `rtlamr` as child processes:
 
@@ -245,7 +245,7 @@ If either child exits, the agent restarts it with backoff. The agent parses
 `rtlamr` stdout line by line and skips lines that are not valid JSON, matching
 the prototype's loader behavior.
 
-## Shipping
+### Shipping
 
 - Parse each R900 message into a `Reading`.
 - Keep undelivered readings in a bounded in-memory queue (cap 10,000, about
@@ -254,7 +254,7 @@ the prototype's loader behavior.
   backoff on network errors and 5xx responses.
 - Log every delivery failure at `warn` with the queue depth.
 
-## Modes and configuration
+### Modes and configuration
 
 - `--simulate` generates a synthetic reading every 14 s and skips all SDR
   child processes. This is the dev mode; no dongle needed.
@@ -263,7 +263,7 @@ the prototype's loader behavior.
   env fallbacks: `METER_API_URL`, `METER_API_TOKEN`, `METER_FILTER_ID`,
   `RTLSERVER` (rtl_tcp address).
 
-# Web UI
+## Web UI
 
 One dashboard page at `/`, rendered server-side from `queries.rs`.
 
@@ -287,7 +287,7 @@ as their container, so they scale with the viewport.
 All chart components come from the `topcoat-graph` registry. The root layout
 loads the runtime script and the Tailwind stylesheet so tooltips work.
 
-# Tasks (`Makefile.toml`)
+## Tasks (`Makefile.toml`)
 
 | Task | Does |
 | --- | --- |
@@ -304,9 +304,9 @@ loads the runtime script and the Tailwind stylesheet so tooltips work.
 `mise.toml` pins: `rust` (matches `rust-toolchain.toml`), `cargo-make`, `hk`,
 `cross`, and `topcoat-cli`.
 
-# Environments
+## Environments
 
-## Development
+### Development
 
 - `docker-compose.yaml` runs TimescaleDB on `localhost:5432` with a named
   volume. That is the whole compose stack.
@@ -315,7 +315,7 @@ loads the runtime script and the Tailwind stylesheet so tooltips work.
 - `cargo make simulate` feeds synthetic readings through the real ingest path.
 - Dev tokens live in `.envrc` (direnv) and are gitignored.
 
-## Production
+### Production
 
 - The database host runs `deploy/compose.prod.yaml`: TimescaleDB with a
   persistent volume, plus the `meter-api` container built from `deploy/Dockerfile`
@@ -327,9 +327,9 @@ loads the runtime script and the Tailwind stylesheet so tooltips work.
 - Deploy needs SSH keys for both hosts. Targets come from env vars
   `DEPLOY_DB_HOST` and `DEPLOY_PI_HOST`.
 
-# Phases
+## Phases
 
-## Phase 0 — Scaffold
+### Phase 0 — Scaffold
 
 Create the repo, workspace, tooling, and an empty Topcoat app.
 
@@ -341,7 +341,7 @@ Create the repo, workspace, tooling, and an empty Topcoat app.
 **Accept**: `cargo make check` passes. `topcoat dev` serves the placeholder.
 `okf validate docs/` passes.
 
-## Phase 1 — Database
+### Phase 1 — Database
 
 Schema, migrations, dev compose.
 
@@ -352,7 +352,7 @@ Schema, migrations, dev compose.
 **Accept**: `docker compose up -d`, then `cargo run` for the API, creates the
 hypertable. `\d readings` in `psql` shows the hypertable and chunk interval.
 
-## Phase 2 — Ingest API
+### Phase 2 — Ingest API
 
 Auth layer, route, and database writes.
 
@@ -363,7 +363,7 @@ Auth layer, route, and database writes.
 **Accept**: `curl` without a token gets `401`. With the token, a batch insert
 returns `201` and rows appear in `readings`. An unknown `miu_id` gets `404`.
 
-## Phase 3 — Sensor agent
+### Phase 3 — Sensor agent
 
 Process supervision, parsing, shipping, simulator.
 
@@ -376,7 +376,7 @@ Process supervision, parsing, shipping, simulator.
 **Accept**: unit tests pass. `cargo make simulate` fills the dev database
 through the real ingest route with bearer auth.
 
-## Phase 4 — Dashboard
+### Phase 4 — Dashboard
 
 Charts, cards, range selection.
 
@@ -391,7 +391,7 @@ correct register values. A `?range=7d` request changes both charts. Tooltips
 work with the runtime loaded. The page stays usable with no horizontal scroll
 at 375 px width.
 
-## Phase 5 — Deployment
+### Phase 5 — Deployment
 
 Prod compose, image build, cross build, systemd.
 
@@ -402,7 +402,7 @@ Prod compose, image build, cross build, systemd.
 **Accept**: `cargo make deploy` completes without manual steps. The agent
 service is `active` on the Pi. The backend health endpoint answers on the LAN.
 
-## Phase 6 — Live cutover
+### Phase 6 — Live cutover
 
 Point the agent at the real dongle.
 
@@ -414,7 +414,7 @@ Point the agent at the real dongle.
 **Accept**: real readings appear in the dashboard within one minute. The
 register value in the UI matches the meter LCD.
 
-# Risks
+## Risks
 
 | Risk | Mitigation |
 | --- | --- |
@@ -426,7 +426,7 @@ register value in the UI matches the meter LCD.
 | API outages drop readings. | Bounded retry queue in the agent holds about one day. |
 | Meter register resets or rolls over. | Delta CTE clamps negative deltas to zero at the query level. |
 
-# Prototype context
+## Prototype context
 
 The prototype at `~/Projects/meter-reader` proved the RF chain: `rtl_tcp` plus
 `rtlamr -msgtype=r900` decodes the MACH 10 R900i, and a captured NDJSON file

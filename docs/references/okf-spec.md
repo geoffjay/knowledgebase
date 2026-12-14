@@ -22,7 +22,7 @@ The knowledgebase knowledge base conforms to OKF v0.2.
 
 [Open Knowledge Format (OKF) v0.2 — SPEC.md](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 
-# Summary
+## Summary
 
 OKF is an open, human- and agent-friendly format for representing knowledge:
 a directory of markdown files with YAML frontmatter. Only `type` is
