@@ -9,9 +9,13 @@ tags:
   - decoder
   - r900
   - ert
+status: stable
 generated:
-  by: claude-code/1.0
+  by: omp-agent/glm-5.3
   at: "2026-08-17T00:00:00-07:00"
+verified:
+  by: human:geoff
+  at: "2026-12-13T00:00:00-08:00"
 ---
 
 # rtlamr

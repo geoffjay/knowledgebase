@@ -7,6 +7,13 @@ tags:
   - reference
   - okf
   - spec
+status: stable
+generated:
+  by: omp-agent/glm-5.3
+  at: "2026-12-13T00:00:00-08:00"
+verified:
+  by: human:geoff
+  at: "2026-12-13T00:00:00-08:00"
 ---
 
 The knowledgebase knowledge base conforms to OKF v0.2.

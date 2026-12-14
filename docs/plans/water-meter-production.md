@@ -10,8 +10,12 @@ tags:
   - topcoat
   - timescaledb
   - deployment
+status: stable
 generated:
-  by: claude-code/1.0
+  by: omp-agent/glm-5.3
+  at: "2026-12-13T00:00:00-08:00"
+verified:
+  by: human:geoff
   at: "2026-12-13T00:00:00-08:00"
 ---
 

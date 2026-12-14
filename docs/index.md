@@ -45,13 +45,20 @@ category index below and a line to [`log.md`](log.md). If you deliberately decid
 *not* to record a change, that is fine — the policy is judgement, not a mandate
 to touch the KB on every edit.
 
+**Attribution.** When you author or substantially rewrite an entry, set
+`generated.by` to the actual producing agent (`<producer>/<version>`, e.g.
+`omp-agent/glm-5.3` for oh-my-pi running GLM 5.3) — never a placeholder from a
+skill doc or another bundle. See the
+[attribution decision](decisions/attribution-actor.md). `human:<id>` stays
+reserved for prose a person actually wrote.
+
 ## Concepts
 
 * [Concepts index](concepts/index.md) - Neptune MACH 10 R900i meter; passive RTL-SDR monitoring of its R900 endpoint; Neptune mobile data collector.
 
 ## Decisions
 
-* [Decisions index](decisions/index.md) - _(empty — add decision docs here)_
+* [Decisions index](decisions/index.md) - Attribution actor for AI-authored entries: use the real producing agent (e.g. `omp-agent/glm-5.3`), not a borrowed placeholder.
 
 ## Patterns
 

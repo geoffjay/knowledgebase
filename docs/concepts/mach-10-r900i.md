@@ -9,13 +9,14 @@ tags:
   - endpoint
   - neptune
   - r900
-  - ultrasonic
+status: stable
 generated:
-  by: claude-code/1.0
+  by: omp-agent/glm-5.3
   at: "2026-08-17T00:00:00-07:00"
+verified:
+  by: human:geoff
+  at: "2026-12-13T00:00:00-08:00"
 ---
-
-# Neptune MACH 10 R900i
 
 An all-in-one water metering device from Neptune Technology Group that pairs the
 **MACH 10 ultrasonic meter** with an **integrated R900 System endpoint** in a

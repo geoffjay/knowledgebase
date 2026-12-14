@@ -10,12 +10,14 @@ tags:
   - r900
   - amr
   - mobile
+status: stable
 generated:
-  by: claude-code/1.0
+  by: omp-agent/glm-5.3
   at: "2026-08-17T00:00:00-07:00"
+verified:
+  by: human:geoff
+  at: "2026-12-13T00:00:00-08:00"
 ---
-
-# Neptune R900 Mobile Data Collector
 
 A rugged, portable device mounted in a vehicle that performs **Automatic Meter
 Reading (AMR)** by collecting readings from Neptune R900 endpoints (such as the
