@@ -1,0 +1,27 @@
+[tasks.default]
+description = "Build the knowledge base into a static HTML site (docs/site/)"
+alias = "site"
+
+[tasks.deps]
+description = "Install the okf tool from the pinned git branch"
+script = '''
+cargo install --git https://github.com/geoffjay/okf --branch okf-web okf
+'''
+
+[tasks.site]
+description = "Build the knowledge base into a static HTML site (output: docs/site/)"
+script = '''
+okf site docs/
+'''
+
+[tasks.clean]
+description = "Remove the generated site (docs/site/)"
+script = '''
+rm -rf docs/site
+'''
+
+[tasks.schema-check]
+description = "Prove the core .pg v1 contract with the pinned Omnigraph image (needs Docker)"
+script = '''
+sh tools/schema/check.sh
+'''

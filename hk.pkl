@@ -1,0 +1,44 @@
+amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+
+min_hk_version = "2.14.0"
+
+// The knowledge base is one OKF bundle, so both steps run against docs/ as a
+// whole rather than the individual staged files.
+//
+// User-level hooks (~/.config/hk/config.pkl) merge into these automatically,
+// so they need no explicit step here.
+local okf_fmt = new Step {
+    glob = List("docs/**/*.md")
+    check = "okf fmt --check docs/"
+    fix = "okf fmt --write docs/"
+}
+
+local okf_validate = new Step {
+    glob = List("docs/**/*.md")
+    check = "okf validate docs/"
+}
+
+hooks {
+    ["pre-commit"] {
+        fix = true
+        stash = "git"
+        steps {
+            ["okf-fmt"] = okf_fmt
+            ["okf-validate"] = okf_validate
+        }
+    }
+    ["check"] {
+        steps {
+            ["okf-fmt"] = okf_fmt
+            ["okf-validate"] = okf_validate
+        }
+    }
+    ["fix"] {
+        fix = true
+        steps {
+            ["okf-fmt"] = okf_fmt
+            ["okf-validate"] = okf_validate
+        }
+    }
+}
+

@@ -1,0 +1,84 @@
+site:
+  title: "Clio Knowledgebase"
+  theme: ayu
+
+  # ayu Light and ayu Dark, from the ayu-colors palette
+  # (https://github.com/ayu-theme/ayu-colors/blob/master/palette.svg).
+  # Each value names the palette entry it comes from.
+  themes:
+    - id: ayu
+      label: "ayu"
+      scheme: light
+      colors:
+        surface: "#fcfcfc" # editor.bg
+        ink: "#5c6166" # editor.fg
+        edge: "#828e9f59" # editor.indentGuide.active
+        link: "#22a4e6" # syntax.entity
+        shadow: "#6b7d8f1a" # popup.shadow
+        panel-bg: "#f8f9fa" # ui.bg
+        code-bg: "#f3f4f5" # editor.line over editor.bg
+        mermaid-bg: "#f8f9fa" # ui.bg
+        tier-unverified: "#eba400" # syntax.func
+        tier-machine: "#a37acc" # syntax.constant
+        tier-human: "#86b300" # syntax.string
+        status-draft: "#eba400" # syntax.func
+        status-stable: "#86b300" # syntax.string
+        status-deprecated: "#e65050" # common.error
+        status-other: "#828e9f" # ui.fg
+        sev-info: "#828e9f" # ui.fg
+        sev-warning: "#eba400" # syntax.func
+        sev-error: "#e65050" # common.error
+        danger: "#e65050" # common.error
+    - id: ayu
+      scheme: dark
+      colors:
+        surface: "#10141c" # editor.bg
+        ink: "#bfbdb6" # editor.fg
+        edge: "#5a637866" # editor.indentGuide.active
+        link: "#59c2ff" # syntax.entity
+        shadow: "#00000080" # popup.shadow
+        panel-bg: "#141821" # ui.panel.bg
+        code-bg: "#161a24" # editor.line
+        mermaid-bg: "#141821" # ui.panel.bg
+        tier-unverified: "#ffb454" # syntax.func
+        tier-machine: "#d2a6ff" # syntax.constant
+        tier-human: "#aad94c" # syntax.string
+        status-draft: "#ffb454" # syntax.func
+        status-stable: "#aad94c" # syntax.string
+        status-deprecated: "#d95757" # common.error
+        status-other: "#5a6378" # ui.fg
+        sev-info: "#5a6378" # ui.fg
+        sev-warning: "#ffb454" # syntax.func
+        sev-error: "#d95757" # common.error
+        danger: "#d95757" # common.error
+
+  fonts:
+    # CSS font-family lists for the two typography tokens.
+    body: "Fira Sans, system-ui, sans-serif"
+    code: "Fira Code, ui-monospace, monospace"
+
+    # Latin subsets from Fontsource. SIL Open Font License 1.1
+    # (OFL-FiraSans.txt, OFL-FiraCode.txt).
+    files:
+      - family: Fira Sans
+        file: fira-sans-latin-400-normal.woff2
+        weight: 400
+      - family: Fira Sans
+        file: fira-sans-latin-400-italic.woff2
+        weight: 400
+        style: italic
+      - family: Fira Sans
+        file: fira-sans-latin-500-normal.woff2
+        weight: 500
+      - family: Fira Sans
+        file: fira-sans-latin-600-normal.woff2
+        weight: 600
+      - family: Fira Sans
+        file: fira-sans-latin-700-normal.woff2
+        weight: 700
+      - family: Fira Code
+        file: fira-code-latin-400-normal.woff2
+        weight: 400
+      - family: Fira Code
+        file: fira-code-latin-700-normal.woff2
+        weight: 700

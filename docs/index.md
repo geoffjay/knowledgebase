@@ -47,7 +47,7 @@ to touch the KB on every edit.
 
 ## Concepts
 
-* [Concepts index](concepts/index.md) - _(empty — add concept docs here)_
+* [Concepts index](concepts/index.md) - Neptune MACH 10 R900i meter; passive RTL-SDR monitoring of its R900 endpoint; Neptune mobile data collector.
 
 ## Decisions
 
@@ -59,7 +59,7 @@ to touch the KB on every edit.
 
 ## Plans
 
-* [Plans index](plans/index.md) - _(empty — add plan docs here)_
+* [Plans index](plans/index.md) - Water Meter Production System: the build plan for the meter-reader prototype as a production system.
 
 ## References
 
