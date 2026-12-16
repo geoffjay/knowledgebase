@@ -207,7 +207,7 @@ work everywhere the components render.
 ```rust
 #[derive(Serialize, Deserialize)]
 pub struct Reading {
-    pub miu_id: u32,          // R900 endpoint ID
+    pub miu_id: u64,          // R900 endpoint ID; exceeds u32, matches meters.miu_id bigint
     pub consumption: u32,      // cumulative register, raw units
     pub no_use: u8,           // 35-day no-use day bins
     pub backflow: u8,         // 0 none, 1 low, 2 high
