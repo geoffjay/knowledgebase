@@ -66,7 +66,7 @@ reserved for prose a person actually wrote.
 
 ## Plans
 
-* [Plans index](plans/index.md) - Water Meter Production System: the build plan for the meter-reader prototype as a production system.
+* [Plans index](plans/index.md) - Water Meter Production System: the build plan for the meter-reader prototype as a production system; Water Meter Implementation Plan: epics, issues, dependencies, and milestones for executing it in the meturr repo.
 
 ## References
 
